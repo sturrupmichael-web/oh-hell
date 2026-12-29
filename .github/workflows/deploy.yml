@@ -1,0 +1,50 @@
+# Publishes the app to GitHub Pages (Settings > Pages > Source: GitHub Actions), served at
+# michaelsturrup.com/oh-hell/ through the main site's custom domain (no CNAME here).
+# It runs only after Tests succeeds on main and publishes exactly the commit Tests approved.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Stage the app and stamp its version
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js css js icons _site/
+          sed -i "s/const VERSION = 'dev'/const VERSION = '$(git rev-parse --short HEAD)'/" _site/sw.js
+          grep -q "VERSION = 'dev'" _site/sw.js && exit 1
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

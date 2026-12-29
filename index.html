@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Oh Hell Score Keeper</title>
+  <meta name="description" content="Keeps score for the card game Oh Hell. Bids, tricks, the hook rule and running totals for 3 to 8 players, offline on one phone.">
+  <meta name="theme-color" content="#11151a">
+  <link rel="canonical" href="https://michaelsturrup.com/oh-hell/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Oh Hell">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oh Hell Score Keeper">
+  <meta property="og:description" content="Keeps score for the card game Oh Hell, for 3 to 8 players.">
+  <meta property="og:url" content="https://michaelsturrup.com/oh-hell/">
+  <meta property="og:image" content="https://michaelsturrup.com/oh-hell/icons/icon-512.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/engine.js">
+  <link rel="modulepreload" href="js/store.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="app"><noscript><p class="pad">The score keeper needs JavaScript turned on.</p></noscript></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" value="no"></button>
+      <button type="button" class="btn danger" value="yes"></button>
+    </div>
+  </dialog>
+</body>
+</html>
