@@ -127,7 +127,8 @@ function past() {
 // ---- Setup -----------------------------------------------------------------------
 
 let draft = null;
-const blankDraft = () => ({ players: [], dealer: null, peak: null, scoring: 'zero', hook: true });
+const DRAFT_VERSION = 2; // 2: the default scoring changed, so an older unfinished setup moves to it
+const blankDraft = () => ({ v: DRAFT_VERSION, players: [], dealer: null, peak: null, scoring: E.DEFAULT_SCORING, hook: true });
 const saveDraft = () => S.write('setup', draft);
 
 function draftFrom(g) {
@@ -135,11 +136,12 @@ function draftFrom(g) {
   // The deal passes left from whoever dealt last.
   const last = g.rounds.length ? E.dealerOf(g, g.rounds.length - 1) : g.firstDealer - 1;
   const max = E.maxPeak(players.length);
-  return { players, dealer: players[(last + 1 + players.length) % players.length].uid, peak: g.peak === max ? null : g.peak, scoring: g.scoring, hook: g.hook };
+  return { v: DRAFT_VERSION, players, dealer: players[(last + 1 + players.length) % players.length].uid, peak: g.peak === max ? null : g.peak, scoring: g.scoring, hook: g.hook };
 }
 
 function setup() {
   draft = S.read('setup', null) ?? blankDraft();
+  if (draft.v !== DRAFT_VERSION) Object.assign(draft, { v: DRAFT_VERSION, scoring: E.DEFAULT_SCORING });
   return `${header('New game', 'home')}<main class="pad setup">
     <section><h2>Players</h2><p class="dim">In seat order, clockwise. Drag <span aria-hidden="true">≡</span> to move someone.</p>
       <ul id="seats"></ul>

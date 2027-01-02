@@ -196,7 +196,7 @@ input[aria-invalid="true"] { border-color: var(--miss); }
 .trick output, .stepper output { font-size: 1.375rem; font-weight: 750; text-align: center; }
 
 .standings { display: grid; gap: 6px; margin-top: 16px; }
-.standings li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 64px; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--surface); }
+.standings li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 80px; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--surface); }
 .standings .lead { background: var(--lead); }
 .standings .rank { color: var(--dim); }
 .standings .name { font-weight: 650; }
@@ -211,7 +211,7 @@ input[aria-invalid="true"] { border-color: var(--miss); }
 .board th, .board td { min-width: 74px; padding: 6px; border-bottom: 1px solid var(--line); background: var(--bg); text-align: center; font-weight: 400; }
 .board thead th { position: sticky; top: 0; z-index: 1; max-width: 96px; background: var(--surface); }
 .board thead .name { display: block; font-weight: 650; }
-.board thead b { font-size: 1.25rem; }
+.board thead b { font-size: 1.25rem; white-space: nowrap; }
 .board tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 72px; width: 72px; padding: 0; border-right: 1px solid var(--line); background: var(--surface); }
 .board thead tr > :first-child { z-index: 2; }
 .board tbody th a { display: grid; align-content: center; justify-items: center; min-height: 56px; color: inherit; font-size: .875rem; text-decoration: none; }
@@ -237,7 +237,7 @@ input[aria-invalid="true"] { border-color: var(--miss); }
 .final thead th { color: var(--dim); font-size: .875rem; font-weight: 500; line-height: 1.2; vertical-align: bottom; }
 .final th:nth-child(2) { text-align: left; }
 .final tbody th { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
-.final small { display: block; color: var(--dim); font-size: .875rem; }
+.final small { display: block; white-space: nowrap; color: var(--dim); font-size: .875rem; }
 .final strong { font-size: 1.25rem; }
 .final .lead { background: var(--lead); }
 

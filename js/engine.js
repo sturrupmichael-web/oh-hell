@@ -5,7 +5,9 @@
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 8;
 
+export const DEFAULT_SCORING = 'tens';
 export const SCORING = {
+  tens: { title: 'Win or lose tens', text: 'Exact bid: 10, plus 10 per trick. Miss: lose 10, plus 10 per trick over or under.' },
   zero: { title: 'Miss scores 0', text: 'Exact bid: 10 + bid. Miss: 0.' },
   tricks: { title: 'Miss scores tricks', text: 'Exact bid: 10 + bid. Miss: 1 point per trick taken.' },
   minus: { title: 'Miss loses points', text: 'Exact bid: 10 + bid. Miss: minus 1 per trick over or under.' },
@@ -35,6 +37,7 @@ export function describeLength(players, peak) {
 }
 
 export function points(bid, took, scoring) {
+  if (scoring === 'tens') return bid === took ? 10 + 10 * bid : -(10 + 10 * Math.abs(bid - took));
   if (bid === took) return 10 + bid;
   if (scoring === 'tricks') return took;
   if (scoring === 'minus') return -Math.abs(bid - took);
@@ -55,7 +58,7 @@ export function nameErrors(names) {
 
 const newRound = (players) => ({ bids: Array(players).fill(null), tricks: Array(players).fill(null), trump: null, stage: 'bid' });
 
-export function createGame({ id, players, firstDealer, peak, scoring = 'zero', hook = true, now }) {
+export function createGame({ id, players, firstDealer, peak, scoring = DEFAULT_SCORING, hook = true, now }) {
   return {
     id,
     createdAt: now,

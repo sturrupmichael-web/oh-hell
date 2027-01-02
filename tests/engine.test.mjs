@@ -54,7 +54,16 @@ test('no bid is forbidden once the others have bid more than the tricks', () => 
   assert.equal(E.forbiddenBid(g, 0), null);
 });
 
-test('scoring rules', () => {
+test('scoring in tens, the default', () => {
+  assert.equal(make().scoring, 'tens');
+  assert.equal(E.points(2, 2, 'tens'), 30);
+  assert.equal(E.points(2, 1, 'tens'), -20);
+  assert.equal(E.points(0, 0, 'tens'), 10);
+  assert.equal(E.points(2, 0, 'tens'), -30);
+  assert.equal(E.points(0, 2, 'tens'), -30);
+});
+
+test('the other scoring rules', () => {
   assert.equal(E.points(2, 2, 'zero'), 12);
   assert.equal(E.points(0, 0, 'zero'), 10);
   assert.equal(E.points(3, 2, 'zero'), 0);
@@ -82,7 +91,7 @@ test('tricks must add up before a round can be saved', () => {
 });
 
 test('editing round 2 after round 6 changes every later total', () => {
-  const g = make();
+  const g = make(4, { scoring: 'zero' });
   for (let i = 0; i < 6; i++) {
     if (i) E.nextRound(g);
     const cards = E.cardsIn(i, g.peak);
@@ -103,7 +112,7 @@ test('editing round 2 after round 6 changes every later total', () => {
 });
 
 test('standings: ties share a rank, with accuracy and longest streak', () => {
-  const g = make(3, { hook: false, peak: 2 });
+  const g = make(3, { hook: false, peak: 2, scoring: 'zero' });
   play(g, [0, 0, 0], [0, 0, 1]);
   E.nextRound(g);
   play(g, [0, 0, 1], [1, 0, 1]);

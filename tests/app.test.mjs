@@ -112,6 +112,7 @@ test('setup: live game length, names, dealer, seats and shorter games', async ()
 test('a game: hook, refresh mid-bid, corrections, undo, results and rematch', async () => {
   const page = await open();
   await setup(page, ['Ann', 'Bob', 'Cy', 'Dee']);
+  assert.equal(await act(page, 'scoring', '[aria-checked="true"]').getAttribute('data-id'), 'tens');
   await act(page, 'start').click();
   for (let cards = 1; cards <= 4; cards++) {
     await playRound(page, 4, cards);
@@ -144,7 +145,7 @@ test('a game: hook, refresh mid-bid, corrections, undo, results and rematch', as
   await page.reload();
   await row('Ann').getByRole('button', { name: 'one fewer' }).click();
   await act(page, 'save').click();
-  assert.match(await page.textContent('.standings'), /Bob.*\+12/s);
+  assert.match(await page.textContent('.standings'), /Bob.*\+30/s);
   await act(page, 'next').click();
   await playRound(page, 4, 6);
 
@@ -160,7 +161,7 @@ test('a game: hook, refresh mid-bid, corrections, undo, results and rematch', as
   await act(page, 'edit-save').click();
   const now = await running();
   assert.deepEqual(now[0], was[0]);
-  for (let i = 1; i < 6; i++) assert.deepEqual(now[i], [was[i][0], was[i][1] + 11, was[i][2] - 12, was[i][3]], `round ${i + 1}`);
+  for (let i = 1; i < 6; i++) assert.deepEqual(now[i], [was[i][0], was[i][1] + 40, was[i][2] - 50, was[i][3]], `round ${i + 1}`);
   await act(page, 'undo').click();
   assert.deepEqual(await running(), was);
 
