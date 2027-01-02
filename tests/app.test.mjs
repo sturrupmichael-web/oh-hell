@@ -150,7 +150,10 @@ test('a game: hook, refresh mid-bid, corrections, undo, results and rematch', as
   await playRound(page, 4, 6);
 
   // Edit round 2 after round 6.
-  const running = () => page.locator('tbody tr').evaluateAll((l) => l.map((tr) => [...tr.querySelectorAll('td b')].map((b) => Number(b.textContent.replace('−', '-')))));
+  const running = async () => {
+    await page.locator('tbody tr').first().waitFor(); // the screen changes just after the tap
+    return page.locator('tbody tr').evaluateAll((l) => l.map((tr) => [...tr.querySelectorAll('td b')].map((b) => Number(b.textContent.replace('−', '-')))));
+  };
   await page.locator('.tabs a', { hasText: 'Scores' }).click();
   const was = await running();
   await page.locator('tbody th a').nth(1).click();
